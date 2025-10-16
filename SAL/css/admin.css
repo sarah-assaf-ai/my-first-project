@@ -1,0 +1,358 @@
+/* Reset بسيط */
+* {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+  .site-header {
+    background-color: #222831;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 12px rgba(76,175,80,0.4);
+    color: #fff;
+    user-select: none;
+  }
+  
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .site-header .brand {
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: 0.05em;
+  }
+  
+  .site-header nav a {
+    color: #e8f5e9;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .site-header nav a:hover {
+    background-color: #388e3c;
+    box-shadow: 0 4px 15px rgba(56,142,60,0.5);
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7fc;
+    color: #2e3a59;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+  }
+  
+  /* الحاوية الرئيسية */
+  #admin-panel {
+    background: #fff;
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  /* .flex بين المنتجات والطلبات */
+  .flex {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  /* بطاقات المنتجات والطلبات */
+  .admin-card {
+    flex: 1 1 480px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+  
+  /* العناوين */
+  #admin-panel h2 {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #4caf50;
+    border-left: 6px solid #4caf50;
+    padding-left: 0.75rem;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+  
+  #admin-panel h3 {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #2e3a59;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 0.3rem;
+    user-select: none;
+  }
+  
+  /* أزرار عامة */
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  
+  .btn-primary {
+    background-color: #4caf50;
+    color: #fff;
+  }
+  
+  .btn-primary:hover {
+    background-color: #3a9a35;
+    box-shadow: 0 5px 15px rgba(58,154,53,0.5);
+  }
+  
+  .btn-danger {
+    background-color: #e53935;
+    color: #fff;
+  }
+  
+  .btn-danger:hover {
+    background-color: #b71c1c;
+    box-shadow: 0 5px 15px rgba(183,28,28,0.5);
+  }
+  
+  .btn-ghost {
+    background: transparent;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: none;
+  }
+  
+  .btn-ghost:hover {
+    background-color: #4caf50;
+    color: white;
+    box-shadow: 0 5px 15px rgba(76,175,80,0.5);
+  }
+  
+  #new-product {
+    background-color: #2196f3;
+    margin-bottom: 1rem;
+    align-self: flex-start;
+    box-shadow: 0 3px 12px rgba(33,150,243,0.4);
+  }
+  
+  #new-product:hover {
+    background-color: #1769aa;
+    box-shadow: 0 5px 18px rgba(23,105,170,0.6);
+  }
+  
+  /* قوائم المنتجات والطلبات */
+  #products-list, #orders-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 1.25rem;
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 8px;
+    scroll-behavior: smooth;
+  }
+  
+  /* بطاقة منتج / طلب */
+  .mini {
+    background-color: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    user-select: none;
+  }
+  
+  .mini:hover {
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+  }
+  
+  /* محتوى البطاقة */
+  .mini > div:first-child {
+    margin-bottom: 1rem;
+  }
+  
+  .mini strong {
+    font-size: 1.15rem;
+    color: #2e3a59;
+    user-select: text;
+  }
+  
+  .muted {
+    font-size: 0.9rem;
+    color: #7a8ca3;
+    margin-top: 4px;
+    user-select: text;
+  }
+  
+  .mini div > div {
+    margin-top: 8px;
+    color: #455a77;
+    font-weight: 600;
+    user-select: text;
+  }
+  
+  /* أزرار في كل بطاقة */
+  .mini button.btn {
+    margin-right: 8px;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .mini button.btn:last-child {
+    margin-right: 0;
+  }
+  
+  /* قسم الطلبات لون مختلف */
+  #orders-list .mini {
+    background-color: #fff8e1;
+    border: 1px solid #ffecb3;
+  }
+  
+  #orders-list .mini:hover {
+    background-color: #fff3c4;
+  }
+  
+  /* شريط التمرير */
+  #products-list::-webkit-scrollbar,
+  #orders-list::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  #products-list::-webkit-scrollbar-thumb,
+  #orders-list::-webkit-scrollbar-thumb {
+    background-color: #4caf50;
+    border-radius: 8px;
+  }
+  
+  /* نموذج إضافة وتعديل المنتج */
+  #product-form {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 2rem 2.5rem;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    user-select: none;
+    margin-top: 2rem;
+  }
+  
+  #product-form label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2e3a59;
+    user-select: text;
+  }
+  
+  #product-form input[type="text"],
+  #product-form input[type="number"],
+  #product-form textarea {
+    font-size: 1.1rem;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    font-family: inherit;
+    user-select: text;
+    resize: vertical;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  #product-form input[type="text"]:focus,
+  #product-form input[type="number"]:focus,
+  #product-form textarea:focus {
+    outline: none;
+    border-color: #4caf50;
+    box-shadow: 0 0 6px #81c784;
+  }
+  
+  #product-form textarea {
+    min-height: 80px;
+    max-height: 150px;
+  }
+  
+  /* أزرار حفظ وإلغاء */
+  #product-form .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  #save-product, #cancel-product {
+    flex: 1;
+    padding: 12px 0;
+    font-weight: 700;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    user-select: none;
+  }
+  
+  #save-product {
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+  }
+  
+  #save-product:hover {
+    background-color: #388e3c;
+    box-shadow: 0 8px 20px rgba(56,142,60,0.6);
+  }
+  
+  #cancel-product {
+    background-color: transparent;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    box-shadow: none;
+    border-radius: 12px;
+  }
+  
+  #cancel-product:hover {
+    background-color: #4caf50;
+    color: white;
+    box-shadow: 0 8px 20px rgba(76,175,80,0.6);
+  }
+  
+  /* نص لا توجد بيانات */
+  .muted.empty-msg {
+    text-align: center;
+    color: #a1a6b1;
+    font-style: italic;
+    font-size: 1rem;
+    margin-top: 2rem;
+    user-select: none;
+  }
+  

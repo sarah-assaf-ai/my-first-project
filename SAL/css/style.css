@@ -1,0 +1,404 @@
+/* الخط العام */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  margin: 0;
+  padding: 0;
+  color: #222831;
+  direction: rtl;
+}
+
+/* الحاويات */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* الهيدر */
+.site-header {
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  color: #f5f6fa;
+  padding: 1rem 0;
+  box-shadow: 0 4px 15px rgba(12, 35, 64, 0.6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header .brand {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* التنقل */
+nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+nav .btn {
+  background: #00adb5;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 173, 181, 0.5);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+nav .btn:hover {
+  background: #028f93;
+  transform: translateY(-2px);
+}
+
+nav .btn-ghost {
+  background: transparent;
+  color: #f5f6fa;
+  border: 1.5px solid #f5f6fa;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+nav .btn-ghost:hover {
+  background: #f5f6fa;
+  color: #203a43;
+}
+
+/* القسم الرئيسي */
+
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+.hero {
+  text-align: center;
+  margin: 3rem 0 4rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #222831;
+  display: inline-block;
+  animation: softPulse 4s ease-in-out infinite;
+}
+
+
+
+
+
+/* شبكة المنتجات */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+/* بطاقة المنتج */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.prod-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 4px solid #00adb5;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .prod-img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: 1.2rem 1.5rem;
+}
+
+.prod-title {
+  font-size: 1.4rem;
+  margin: 0.5rem 0;
+  font-weight: 700;
+  color: #222831;
+  letter-spacing: 0.5px;
+}
+
+.prod-desc {
+  font-size: 1rem;
+  color: #555d66;
+  min-height: 70px;
+  line-height: 1.4;
+}
+
+/* تذييل البطاقة */
+.card-footer {
+  margin-top: 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prod-price {
+  font-size: 1.3rem;
+  color: #00adb5;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.add-to-cart {
+  background: #ff5722;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(255, 87, 34, 0.5);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.add-to-cart:hover {
+  background: #e64a19;
+  transform: scale(1.05);
+}
+
+/* العربة */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(12, 35, 64, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 90%;
+  max-width: 520px;
+  padding: 2.5rem;
+  border-radius: 16px;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.close {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #222831;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: #ff5722;
+}
+
+.cart-total {
+  margin-top: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #222831;
+  letter-spacing: 0.5px;
+}
+
+.cart-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1.2rem;
+  justify-content: flex-end;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.4);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b02a37;
+  transform: scale(1.05);
+}
+
+/* الفوتر */
+
+.site-footer {
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  color: #f5f6fa;
+  text-align: center;
+  padding: 1.2rem 0;
+  margin-top: 4rem;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  box-shadow: 0 -5px 15px rgba(12, 35, 64, 0.6);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-nav {
+  margin-top: 1rem;
+}
+
+.footer-link {
+  color: #f5f6fa;
+  margin: 0 0.8rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #00adb5;
+}
+
+.site-header .brand {
+  font-size: 3rem; /* حجم أكبر للنص */
+  font-weight: 800;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 15px; /* مسافة بين اللوغو والنص */
+}
+
+.site-header .brand-logo {
+  width: 60px;  /* تكبير عرض اللوغو */
+  height: 60px; /* ارتفاع ثابت */
+  fill: #15e9f5; /* لون اللوغو */
+  flex-shrink: 0;
+}
+/* تنسيق القائمة المنسدلة */
+/* القائمة المنسدلة */
+
+/* القائمة المنسدلة للقطاعات */
+/* القائمة المنسدلة */
+/* القائمة المنسدلة للقطاعات */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  display: none; /* تُعرض فقط عند hover */
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 160px;
+  z-index: 1000;
+}
+
+/* عرض القائمة عند المرور على الزر */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* تنسيق كل عنصر */
+.dropdown-menu li {
+  border-bottom: 1px solid #eee;
+}
+
+/* إزالة الحد السفلي من آخر عنصر */
+.dropdown-menu li:last-child {
+  border-bottom: none;
+}
+
+/* تنسيق الرابط داخل كل عنصر */
+.dropdown-menu li a {
+  display: block;
+  padding: 12px 16px;
+  text-align: right;
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* تأثير عند المرور */
+.dropdown-menu li a:hover {
+  background-color: #f7f7f7;
+  color: #2196f3;
+}
+.dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px; /* مسافة بين الأيقونة والنص */
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

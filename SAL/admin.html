@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لوحة تحكم سلة — Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">لوحة تحكم — سلة</h1>
+      <nav>
+        <a class="btn btn-ghost" href="index.html">عرض المتجر</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin">
+    <section class="login-panel" id="login-panel">
+      <h2>تسجيل دخول المشرف</h2>
+      <input id="admin-password" type="password" placeholder="أدخل كلمة المرور">
+      <button id="login-btn" class="btn">دخول</button>
+      <p class="muted">كلمة المرور الافتراضية موضوعة في README. يمكن تغييرها في js/admin.js</p>
+    </section>
+
+    <section id="admin-panel" class="hidden">
+      <div class="flex">
+        <div class="card admin-card">
+          <h3>المنتجات</h3>
+          <button id="new-product" class="btn">إضافة منتج جديد</button>
+          <div id="products-list"></div>
+        </div>
+
+        <div class="card admin-card">
+          <h3>الطلبات</h3>
+          <div id="orders-list"></div>
+        </div>
+      </div>
+
+      <div id="product-form" class="card hidden">
+        <h3 id="form-title">إضافة منتج</h3>
+        <input id="p-title" placeholder="عنوان المنتج">
+        <textarea id="p-desc" placeholder="وصف قصير"></textarea>
+        <input id="p-price" placeholder="السعر (عددي)">
+        <input id="p-img" placeholder="مسار صورة أو رابط (اختياري)">
+        <div class="form-actions">
+          <button id="save-product" class="btn btn-primary">حفظ</button>
+          <button id="cancel-product" class="btn btn-ghost">إلغاء</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">لوحة تحكم لعرضها على الشركات. بيانات مخزّنة محلياً.</footer>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
